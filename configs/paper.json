@@ -1,0 +1,7 @@
+{
+  "_comment": "The settings we used when we wrote the paper, to reproduce its results: the default without the corrections of the retargeting (every frame is put on the floor, also in a jump; no rest pose for the arms; the soles are not levelled) and without the later changes of training: the sampling of motions by how hard they are, the radian action-rate penalty, bfloat16 networks and the clamp of imagined actions.",
+  "sampling": {"by_difficulty": false, "clip_scores_every": 0, "freeze_share": 0.0},
+  "retarget": {"corrections": false, "one_window_per_clip": false, "feedback_share": 0.0},
+  "action_rate_radians": false,
+  "trainer": {"amp": "none", "imag_action_clamp": 0.0}
+}

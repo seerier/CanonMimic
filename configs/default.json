@@ -1,0 +1,11 @@
+{
+  "_comment": "The default recipe, on one GPU or two; every other recipe states only what differs from it. 15 robots x 20 bodies (300). library: 25 windows of 250 frames per body, one window per body replaced every 160 collection steps. sampling.by_difficulty: windows that are solved, or look unsolvable after evict_min_age steps, are replaced first, and each motion's reset statistics follow it to every body; the retargeting draws feedback_share of its motions by the scores written every clip_scores_every steps; freeze_share of the windows stop where their motion stands still and hold that frame, so that the policy learns to stand when a motion stops. retarget.corrections: a jump keeps the human's height above the floor and its flight span is grounded smoothly, the arms get a rest pose and anatomical bounds, and the robot's soles are level where the human's are flat. retarget.one_window_per_clip: the online retargeting publishes one window of each motion it solves. action_rate_radians: the action-rate penalty on the change of the joint targets in radians. trainer: the canonmimic.trainer.train flags that differ from its defaults.",
+  "robots": ["g1", "elf3", "h2x", "oli", "luna", "h1_2", "rp1", "a3", "pm01", "e1", "h2", "t1", "z1", "x2", "n1"],
+  "bodies_per_robot": 20,
+  "bodies": null,
+  "library": {"slots": 25, "window": 250, "period": 160, "per_refresh": 1},
+  "sampling": {"by_difficulty": true, "evict_min_age": 1000, "clip_scores_every": 500, "freeze_share": 0.1},
+  "retarget": {"corrections": true, "one_window_per_clip": true, "feedback_share": 0.3},
+  "action_rate_radians": true,
+  "trainer": {"seed": 0, "iterations": 3000, "num_envs": 4096, "ckpt_every": 2500, "last_every": 2500, "obs_err": "kp", "act_lag": "0,0", "imag_action_clamp": 20.0}
+}

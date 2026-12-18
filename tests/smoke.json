@@ -1,0 +1,8 @@
+{
+  "_comment": "Installation check, not a training recipe: two robots (g1, elf3) x two bodies each, the library refreshed every 20 simulated steps (8 updates), eviction after 40 and clip scores every 50, 700 updates, a resumable last.pt at 350. A retired window is overwritten by a new one after 1,250 steps, so the whole chain of online retargeting has run after about 500 updates; the last ONLINE_LIB line printed then shows overwritten > 0. Stopped after update 350 and started again with the same command, the run continues from there.",
+  "robots": ["g1", "elf3"],
+  "bodies_per_robot": 2,
+  "library": {"period": 20},
+  "sampling": {"evict_min_age": 40, "clip_scores_every": 50},
+  "trainer": {"iterations": 700, "ckpt_every": 350, "last_every": 350}
+}

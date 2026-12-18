@@ -1,0 +1,44 @@
+[build-system]
+requires = ["uv_build>=0.8.19,<0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "canonmimic"
+version = "1.0.0"
+description = "CanonMimic: one policy that makes humanoid robots follow human motion, also robots it was never trained on."
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "LICENSES/Apache-2.0.txt"]
+readme = "README.md"
+authors = [{ name = "CanonMimic authors" }, { name = "PartyMimic authors" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "mjlab>=1.6.0",
+  "torch>=2.7.0",
+  "matplotlib",
+  "pillow",
+  "onnx",
+  "onnxruntime",
+  "mediapy",
+  "imageio-ffmpeg",
+  "scipy",
+  "robokit @ git+https://github.com/openrobokit/robokit.git@736f112df93eb40930219501246032605202684a",
+]
+
+[tool.uv]
+required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+# CUDA 12.8 torch (Blackwell-capable); pinned to versions tested with this code.
+constraint-dependencies = ["torch==2.9.0", "warp-lang==1.16.0", "onnxruntime==1.23.2"]
+# onnxruntime asks for coloredlogs, which only its model-conversion tools use and which runs code at every Python start.
+override-dependencies = ["coloredlogs; sys_platform == 'never'"]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+# On Linux x86_64 PyPI's torch 2.9.0 holds the same files, so the PyTorch index is not needed there.
+torch = { index = "pytorch-cu128", marker = "sys_platform != 'linux' or platform_machine != 'x86_64'" }
+
+[tool.uv.build-backend]
+module-name = "canonmimic"
